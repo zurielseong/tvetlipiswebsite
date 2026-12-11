@@ -37,7 +37,7 @@ export default function CoursePage({ params }) {
         eyebrow={soon ? `Akan dibuka · ${p.intake}` : `Ambilan dibuka · ${p.intake}`}
         title={p.name}
         lead={`${p.blurb} Diploma Kemahiran Malaysia sepenuh masa, 2 tahun, 70% amali.`}
-        aside={<Photo label={`Pelajar ${p.short} di kelas amali`} ratio="aspect-[4/5]" priority />}
+        aside={<Photo label={`Pelajar ${p.short} di kelas amali`} ratio="aspect-[4/3] lg:aspect-[4/5]" priority />}
       >
         <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-wa"><WhatsAppGlyph className="h-4 w-4" /> {soon ? 'Daftar minat' : 'Tanya tentang ambilan'}</a>
         {!soon && <a href={CONTACT.upTvet} target="_blank" rel="noopener noreferrer" className="btn-ghost">Mohon di UP_TVET</a>}

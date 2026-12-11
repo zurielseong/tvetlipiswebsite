@@ -17,7 +17,7 @@ export default function PptPage() {
         eyebrow="Untuk guru tadika yang sedang bekerja"
         title="Pengalaman mengajar anda, diiktiraf sebagai diploma."
         lead={PPT.whatIs}
-        aside={<Photo label="Guru tadika menerima sijil DKM" ratio="aspect-[4/5]" priority />}
+        aside={<Photo label="Guru tadika menerima sijil DKM" ratio="aspect-[4/3] lg:aspect-[4/5]" priority />}
       >
         <a href={CONTACT.waPPT} target="_blank" rel="noopener noreferrer" className="btn-wa"><WhatsAppGlyph className="h-4 w-4" /> Semak kelayakan saya</a>
         <a href="#langkah" className="btn-ghost">Lihat 6 langkah</a>
