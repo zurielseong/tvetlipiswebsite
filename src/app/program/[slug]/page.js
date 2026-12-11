@@ -84,7 +84,7 @@ export default function CoursePage({ params }) {
       <section id="yuran" className="scroll-mt-32 border-y border-line bg-sand/60 py-20 md:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-2">
           <div>
-            <SectionHead eyebrow="Yuran" title="Apa yang dibiayai, apa yang anda bayar." lead={soon ? 'Yuran kursus program ini akan diumumkan. Kos lain di bawah adalah sama seperti program sepenuh masa yang lain.' : `Yuran kursus ${p.fee}, ${p.feeNote.toLowerCase()}. PTPK ialah pinjaman tanpa faedah yang dibayar balik 6 bulan selepas tamat, dengan elaun RM400 sebulan.`} />
+            <SectionHead eyebrow="Yuran" title="Apa yang dibiayai, apa yang anda bayar." lead={soon ? 'Yuran kursus program ini akan diumumkan. Kos lain di bawah adalah sama seperti program sepenuh masa yang lain.' : `Yuran kursus ${p.fee}, ${p.feeNote.replace('Dibiayai', 'dibiayai')}. PTPK ialah pinjaman tanpa faedah yang dibayar balik 6 bulan selepas tamat, dengan elaun RM400 sebulan.`} />
             <div data-reveal className="mt-8"><KeyTable rows={costs} /></div>
           </div>
           <div data-reveal style={{ '--d': '.08s' }} className="card self-start p-8">

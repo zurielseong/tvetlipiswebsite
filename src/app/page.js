@@ -50,7 +50,7 @@ export default function HomePage() {
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {PATHS.map((p, i) => (
             <Link key={p.href} href={p.href} className="group card lift rise flex flex-col overflow-hidden" style={{ '--d': `${0.25 + i * 0.1}s` }}>
-              <Photo label={p.photo} ratio="aspect-[16/9]" className="rounded-none" />
+              <Photo label={p.photo} ratio="aspect-[16/8]" className="rounded-none" />
               <div className="flex flex-1 flex-col p-6 md:p-8">
                 <p className="eyebrow">{p.who}</p>
                 <h2 className="mt-3 font-display text-[2rem] font-medium leading-tight tracking-tight">{p.title}</h2>
@@ -97,8 +97,8 @@ export default function HomePage() {
               href={`/program/${p.slug}/`}
               tag="Lepasan sekolah"
               name={p.name}
-              meta={`2 tahun sepenuh masa · ${p.fee === 'Akan diumumkan' ? 'yuran akan diumumkan' : `yuran ${p.fee}, ${p.feeNote.toLowerCase()}`}`}
-              status={p.status === 'soon' ? `Akan dibuka · ${p.intake}` : `Ambilan: ${p.intake}`}
+              meta={`2 tahun sepenuh masa · ${p.fee === 'Akan diumumkan' ? 'yuran akan diumumkan' : `yuran ${p.fee}, ${p.feeNote.replace('Dibiayai', 'dibiayai')}`}`}
+              status={p.status === 'soon' ? `Akan dibuka · ${p.intake}` : p.intake.startsWith('Kelas semasa') ? 'Masih boleh masuk, hingga hujung Nov 2026' : `Ambilan: ${p.intake}`}
               soon={p.status === 'soon'}
             />
           ))}
