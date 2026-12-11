@@ -1,63 +1,56 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html { scroll-behavior: smooth; }
-@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
-.animate-floaty { animation: floaty 7s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .animate-floaty { animation: none; } }
-
-body {
-  font-family: 'Poppins', system-ui, sans-serif;
-  background: #ffffff;
-  color: #1b2a41;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper font-sans text-ink antialiased; font-feature-settings: 'ss01', 'cv11'; }
+  ::selection { background: #FFC400; color: #0E1B2E; }
+  :focus-visible { outline: 2px solid #063E87; outline-offset: 3px; border-radius: 6px; }
+  summary::-webkit-details-marker { display: none; }
 }
 
 @layer components {
-  .container-x { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
-  /* Latar ceria (ganti grid) */
-  .bg-hero {
-    background:
-      radial-gradient(circle at 88% 12%, rgba(255,196,0,.45), transparent 38%),
-      radial-gradient(circle at 5% 95%, rgba(209,31,72,.45), transparent 42%),
-      radial-gradient(circle at 55% 110%, rgba(255,255,255,.18), transparent 40%),
-      linear-gradient(135deg, #063E87 0%, #0B5BC9 55%, #2F8BF0 100%);
-  }
-  .bg-sunny {
-    background:
-      radial-gradient(circle at 0% 60%, rgba(255,196,0,.22), transparent 35%),
-      radial-gradient(circle at 100% 100%, rgba(255,150,170,.18), transparent 35%),
-      #FFFBEF;
-  }
-  .bg-sky {
-    background:
-      radial-gradient(circle at 100% 0%, rgba(47,139,240,.16), transparent 40%),
-      radial-gradient(circle at 0% 100%, rgba(255,196,0,.14), transparent 35%),
-      #F1F7FF;
-  }
-  .bg-blush {
-    background:
-      radial-gradient(circle at 100% 0%, rgba(209,31,72,.12), transparent 40%),
-      radial-gradient(circle at 0% 100%, rgba(47,139,240,.12), transparent 40%),
-      #FFF5F7;
-  }
-  .bg-sunshine {
-    background:
-      radial-gradient(circle at 90% 10%, rgba(255,255,255,.55), transparent 35%),
-      radial-gradient(circle at 10% 100%, rgba(255,120,80,.30), transparent 40%),
-      linear-gradient(135deg, #FFC400 0%, #FFD84D 100%);
-  }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-4; }
-  .btn-cta { @apply btn bg-brand-green text-white hover:bg-brand-greendark shadow-lg shadow-brand-green/25 focus-visible:ring-brand-green/30; }
-  .btn-navy { @apply btn bg-brand-navy text-white hover:bg-brand-navydark focus-visible:ring-brand-navy/30; }
-  .btn-ghost { @apply btn border-2 border-white/70 text-white hover:bg-white hover:text-brand-navy; }
-  .btn-outline { @apply btn border-2 border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white; }
-  .eyebrow { @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em] text-brand-red; }
-  .eyebrow::before { content: ''; @apply block h-0.5 w-6 bg-brand-red; }
-  .h2 { @apply mt-3 text-3xl md:text-4xl font-bold text-brand-navy leading-tight; }
-  .lead { @apply mt-4 text-base md:text-lg text-slate-600 leading-relaxed; }
-  .card { @apply rounded-2xl bg-white border border-slate-200/80 shadow-card; }
+  .container-x { @apply mx-auto w-full max-w-site px-5 md:px-8; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold transition-[background-color,border-color,transform] duration-200 active:scale-[.98]; }
+  .btn-primary { @apply btn bg-brand-navy text-white hover:bg-brand-navydark; }
+  .btn-wa { @apply btn bg-brand-green text-white hover:bg-brand-greendark; }
+  .btn-ghost { @apply btn border border-ink/15 bg-white text-ink hover:border-ink/40; }
+  .btn-light { @apply btn bg-white text-brand-navyink hover:bg-sand; }
+
+  .eyebrow { @apply text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-red; }
+  .h-display { @apply font-display font-medium text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02] tracking-[-0.022em]; }
+  .h2 { @apply font-display font-medium text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.06] tracking-[-0.018em]; }
+  .h3 { @apply text-lg font-semibold tracking-[-0.01em]; }
+  .lead { @apply text-[17px] leading-relaxed text-ink/70 md:text-lg; }
+  .card { @apply rounded-2xl border border-line bg-white; }
+  .link-arrow { @apply inline-flex items-center gap-1.5 font-semibold text-brand-navy; }
+  .link-arrow svg { @apply transition-transform duration-300; }
+  .group:hover .link-arrow svg, .link-arrow:hover svg { transform: translateX(4px); }
+  .lift { @apply transition-[transform,box-shadow,border-color] duration-300 ease-out; }
+  .lift:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(14, 27, 46, .35); border-color: rgba(14, 27, 46, .18); }
+}
+
+/* ---------- Motion (restrained) ---------- */
+.rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+
+.js [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+.scribble path { stroke-dasharray: 320; stroke-dashoffset: 320; animation: draw 1.1s .7s cubic-bezier(.6,.1,.2,1) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.photo img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.photo:hover img { transform: scale(1.035); }
+.photo-ph { background-color: #E7E1D6; background-image: repeating-linear-gradient(135deg, rgba(14,27,46,.045) 0 1px, transparent 1px 14px); }
+
+.marquee { animation: marquee 40s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  .scribble path { stroke-dashoffset: 0; }
 }

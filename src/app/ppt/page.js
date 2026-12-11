@@ -1,138 +1,141 @@
 import { CONTACT, PPT } from '@/lib/site'
 import Icon, { WhatsAppGlyph } from '@/components/Icon'
-import { PageHero, SectionHead, Faq, KeyTable, CheckList, Steps } from '@/components/ui'
+import { Arrow, CheckList, Faq, Fact, KeyTable, PageHero, Photo, SectionHead, SubNav } from '@/components/ui'
+import CtaBand from '@/components/CtaBand'
 
 export const metadata = {
-  title: 'PPT Diploma Pra-Sekolah (DKM Tahap 4 Pengajaran Prasekolah)',
-  description:
-    'DKM Tahap 4 Pengajaran Prasekolah melalui PPT (NOSS P851-002-4:2025). Untuk guru tadika yang bekerja: 5 hari bersemuka, bimbingan WhatsApp, penilaian amali oleh PPL JPK. RM3,800.',
+  title: 'Diploma PPT Pra-Sekolah (DKM Tahap 4)',
+  description: `Guru tadika tanpa diploma? DKM Tahap 4 Pengajaran Prasekolah melalui PPT. 5 hari bersemuka di Kuala Lipis, tiada peperiksaan bertulis. ${PPT.price}.`,
   alternates: { canonical: 'https://tvetlipis.my/ppt/' },
 }
 
-export default function PPTPage() {
+export default function PptPage() {
   return (
     <>
       <PageHero
-        crumb="PPT Diploma Pra-Sekolah"
-        title={<>PPT Diploma Pra-Sekolah <span className="text-brand-yellow">DKM Tahap 4</span></>}
-        lead="Untuk guru tadika / prasekolah yang sedang bekerja tetapi belum ada diploma. Kemahiran anda dinilai secara amali oleh Pegawai Penilai (PPL) yang dilantik JPK."
+        crumb="Diploma PPT"
+        eyebrow="Untuk guru tadika yang sedang bekerja"
+        title="Pengalaman mengajar anda, diiktiraf sebagai diploma."
+        lead={PPT.whatIs}
+        aside={<Photo label="Guru tadika menerima sijil DKM" ratio="aspect-[4/5]" priority />}
       >
-        <a href={CONTACT.waPPT} target="_blank" rel="noopener noreferrer" className="btn-cta px-7 py-3.5">
-          <WhatsAppGlyph /> Semak kelayakan · WhatsApp {CONTACT.whatsappDisplay}
-        </a>
-        <a href="#yuran" className="btn-ghost px-7 py-3.5">Yuran {PPT.price}</a>
+        <a href={CONTACT.waPPT} target="_blank" rel="noopener noreferrer" className="btn-wa"><WhatsAppGlyph className="h-4 w-4" /> Semak kelayakan saya</a>
+        <a href="#langkah" className="btn-ghost">Lihat 6 langkah</a>
       </PageHero>
 
-      {/* Ringkasan */}
-      <section className="bg-sunny py-16 md:py-20">
-        <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.2fr]">
-          <div>
-            <SectionHead eyebrow="Apa itu PPT?" title="Pengiktirafan Pencapaian Terdahulu" lead={PPT.whatIs} />
-            <div className="mt-6 rounded-2xl border-l-4 border-brand-yellow bg-white p-5 shadow-card">
-              <p className="text-sm font-semibold text-brand-navy">Bentuk penilaian</p>
-              <p className="mt-1 text-sm text-slate-600">{PPT.assessment}</p>
-            </div>
-          </div>
-          <div>
-            <h2 className="mb-4 text-lg font-bold text-brand-navy">Ringkasan program</h2>
-            <KeyTable rows={[...PPT.summary, ['Yuran', `${PPT.price} (harga biasa ${PPT.priceWas})`]]} />
-          </div>
+      <SubNav
+        title="Diploma PPT"
+        items={[['gambaran', 'Gambaran'], ['kenapa', 'Kenapa sekarang'], ['langkah', 'Langkah'], ['unit', 'Unit kompetensi'], ['yuran', 'Yuran'], ['soalan', 'Soalan']]}
+        cta={<a href={CONTACT.waPPT} target="_blank" rel="noopener noreferrer" className="btn-wa hidden px-4 py-1.5 text-[13px] md:inline-flex">Daftar</a>}
+      />
+
+      {/* Fakta utama */}
+      <section id="gambaran" className="container-x scroll-mt-32 py-16 md:py-24">
+        <div data-reveal className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <Fact k="Sijil" v="DKM Tahap 4" note="Dikeluarkan oleh JPK" />
+          <Fact k="Bersemuka di Kuala Lipis" v="5 hari" note="2 sesi: 2 hari + 3 hari" />
+          <Fact k="Peperiksaan bertulis" v="Tiada" note="Penilaian amali, lisan dan laporan" />
+          <Fact k="Yuran" v={PPT.price} note={`Harga asal ${PPT.priceWas}`} />
+        </div>
+        <div className="mt-16 grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
+          <SectionHead eyebrow="Ringkasan" title="Semua butiran program." lead={`Kod NOSS ${PPT.noss}.`} />
+          <div data-reveal><KeyTable rows={PPT.summary} /></div>
         </div>
       </section>
 
       {/* Kenapa sekarang */}
-      <section className="py-16 md:py-20">
+      <section id="kenapa" className="scroll-mt-32 bg-brand-navyink py-20 text-white md:py-28">
         <div className="container-x">
-          <SectionHead eyebrow="Kenapa sekarang?" title="KPM tegaskan semula keperluan diploma untuk guru prasekolah" />
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {PPT.whyNow.map((w) => (
-              <div key={w.stat} className="card p-6">
-                <p className="text-2xl font-extrabold text-brand-red">{w.stat}</p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{w.text}</p>
+          <SectionHead light eyebrow="Kenapa sekarang" title="Diploma kini dituntut untuk guru prasekolah." />
+          <div className="mt-12 grid gap-10 md:grid-cols-3">
+            {PPT.whyNow.map((w, i) => (
+              <div key={w.stat} data-reveal style={{ '--d': `${i * 0.08}s` }} className="border-t border-white/20 pt-5">
+                <p className="font-display text-4xl font-medium tracking-tight text-brand-yellow">{w.stat}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-white/75">{w.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Proses */}
-      <section id="proses" className="bg-sky scroll-mt-24 py-16 md:py-20">
-        <div className="container-x">
-          <SectionHead eyebrow="Aliran program" title="Bagaimana program berjalan" lead="Hanya 5 hari bersemuka di Kuala Lipis. Selebihnya dari rumah, dengan bimbingan group WhatsApp." />
-          <div className="mt-10"><Steps steps={PPT.steps} /></div>
-        </div>
+      {/* Langkah */}
+      <section id="langkah" className="container-x scroll-mt-32 py-20 md:py-28">
+        <SectionHead eyebrow="Bagaimana ia berjalan" title="Enam langkah, dari daftar hingga sijil." />
+        <ol className="mt-12 grid gap-x-10 md:grid-cols-2">
+          {PPT.steps.map((s, i) => (
+            <li key={s.title} data-reveal style={{ '--d': `${(i % 2) * 0.08}s` }} className="grid grid-cols-[3rem_1fr] gap-4 border-t border-line py-7">
+              <span className="font-display text-3xl text-brand-navy">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-ink/50">{s.tag}</p>
+                <h3 className="h3 mt-1">{s.title}</h3>
+                <ul className="mt-2 space-y-1.5 text-[15px] leading-relaxed text-ink/70">{s.items.map((t) => <li key={t}>{t}</li>)}</ul>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {/* Unit kompetensi */}
-      <section className="py-16 md:py-20">
-        <div className="container-x">
-          <SectionHead eyebrow="NOSS P851-002-4:2025" title="Unit Kompetensi yang dinilai" lead="Semuanya kerja yang anda sudah buat setiap hari di tadika." />
-          <div className="mt-10 overflow-hidden rounded-2xl border border-slate-200 shadow-card">
-            <table className="w-full text-left text-sm">
-              <thead className="hidden bg-brand-navy text-white md:table-header-group">
-                <tr><th className="px-5 py-3.5 font-semibold">CU</th><th className="px-5 py-3.5 font-semibold">Tajuk</th><th className="px-5 py-3.5 font-semibold">Aktiviti kerja</th></tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200 bg-white">
-                {PPT.units.map(([cu, title, act]) => (
-                  <tr key={cu} className="block p-5 md:table-row md:p-0">
-                    <td className="block md:table-cell md:px-5 md:py-4"><span className="inline-flex rounded-lg bg-brand-red px-2.5 py-1 text-xs font-bold text-white">{cu}</span></td>
-                    <td className="mt-2 block font-semibold text-brand-navy md:mt-0 md:table-cell md:px-5 md:py-4">{title}</td>
-                    <td className="mt-1 block text-slate-600 md:mt-0 md:table-cell md:px-5 md:py-4">{act}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+      {/* Kelebihan + foto */}
+      <section className="bg-white py-20 md:py-28">
+        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-start">
+          <div className="lg:sticky lg:top-36">
+            <SectionHead eyebrow="Kelebihan" title="Direka untuk guru yang tidak boleh cuti lama." />
+            <div data-reveal className="mt-8"><Photo label="Sesi bersemuka di Kuala Lipis" ratio="aspect-[4/3]" /></div>
+          </div>
+          <div className="grid gap-x-8 sm:grid-cols-2">
+            {PPT.benefits.map((b, i) => (
+              <div key={b.title} data-reveal style={{ '--d': `${(i % 2) * 0.08}s` }} className="border-t border-line py-6">
+                <Icon name={b.icon} className="h-6 w-6 text-brand-red" />
+                <h3 className="h3 mt-4">{b.title}</h3>
+                <p className="mt-1.5 text-[15px] text-ink/65">{b.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Dokumen + kelebihan */}
-      <section className="bg-blush py-16 md:py-20">
-        <div className="container-x grid gap-10 lg:grid-cols-2">
-          <div className="card p-7 md:p-9">
-            <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-navy text-white"><Icon name="doc" /></span>
-              <h2 className="text-xl font-bold text-brand-navy">Dokumen diperlukan</h2>
+      {/* Unit */}
+      <section id="unit" className="container-x scroll-mt-32 py-20 md:py-28">
+        <SectionHead eyebrow="Unit kompetensi" title="Lima unit yang anda sudah buat setiap hari." lead={PPT.assessment} />
+        <div className="mt-10 divide-y divide-line border-y border-line">
+          {PPT.units.map(([code, title, detail]) => (
+            <div key={code} data-reveal className="grid gap-2 py-6 md:grid-cols-[90px_1fr_1.2fr] md:gap-8">
+              <span className="font-mono text-sm text-brand-red">{code}</span>
+              <h3 className="h3">{title}</h3>
+              <p className="text-[15px] text-ink/65">{detail}</p>
             </div>
-            <CheckList className="mt-6" items={PPT.documents} />
+          ))}
+        </div>
+      </section>
+
+      {/* Yuran + dokumen */}
+      <section id="yuran" className="scroll-mt-32 border-y border-line bg-sand/60 py-20 md:py-28">
+        <div className="container-x grid gap-12 lg:grid-cols-2">
+          <div data-reveal className="card p-8 md:p-10">
+            <p className="eyebrow">Yuran program</p>
+            <p className="mt-4 flex items-baseline gap-3">
+              <span className="font-display text-6xl font-medium tracking-tight">{PPT.price}</span>
+              <span className="text-lg text-ink/45 line-through">{PPT.priceWas}</span>
+            </p>
+            <p className="mt-3 text-ink/65">PTPK tidak menanggung program PPT. Tanya kami tentang cara bayaran.</p>
+            <a href={CONTACT.waPPT} target="_blank" rel="noopener noreferrer" className="btn-wa mt-8 w-full sm:w-auto"><WhatsAppGlyph className="h-4 w-4" /> Semak kelayakan saya</a>
           </div>
-          <div className="card p-7 md:p-9">
-            <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-red text-white"><Icon name="badge" /></span>
-              <h2 className="text-xl font-bold text-brand-navy">Kenapa pilih kami</h2>
-            </div>
-            <CheckList className="mt-6" items={PPT.benefits.map((b) => b.title)} />
+          <div data-reveal style={{ '--d': '.08s' }}>
+            <h3 className="h3">Dokumen yang perlu disediakan</h3>
+            <CheckList items={PPT.documents} className="mt-5" />
+            <a href="/yuran/" className="link-arrow mt-8">Bandingkan dengan yuran sepenuh masa <Arrow /></a>
           </div>
         </div>
       </section>
 
-      {/* Yuran */}
-      <section id="yuran" className="scroll-mt-24 py-16 md:py-20">
-        <div className="container-x">
-          <div className="mx-auto max-w-xl overflow-hidden rounded-3xl border border-slate-200 bg-white text-center shadow-card">
-            <div className="bg-hero relative overflow-hidden px-8 py-8 text-white">
-              <p className="text-sm text-white/70">Yuran PPT Diploma Pra-Sekolah</p>
-              <p className="mt-2 text-sm text-white/60 line-through">{PPT.priceWas}</p>
-              <p className="text-6xl font-extrabold">{PPT.price}</p>
-            </div>
-            <div className="p-8">
-              <p className="text-sm text-slate-600">Saiz batch minimum 4 calon. Batch bermula apabila cukup calon.</p>
-              <a href={CONTACT.waPPT} target="_blank" rel="noopener noreferrer" className="btn-cta mt-6 w-full">
-                <WhatsAppGlyph /> Semak kelayakan · WhatsApp {CONTACT.whatsappDisplay}
-              </a>
-              <p className="mt-3 text-xs text-slate-500">*Tertakluk semakan kelayakan JPK.</p>
-            </div>
-          </div>
+      <section id="soalan" className="container-x scroll-mt-32 py-20 md:py-28">
+        <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
+          <SectionHead eyebrow="Soalan lazim" title="Soalan yang selalu ditanya." />
+          <div data-reveal><Faq items={PPT.faqs} /></div>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="bg-sky py-16 md:py-20">
-        <div className="container-x max-w-3xl">
-          <SectionHead center eyebrow="Soalan lazim" title="Soalan cikgu tentang PPT" />
-          <div className="mt-10"><Faq items={PPT.faqs} /></div>
-        </div>
-      </section>
+      <CtaBand />
     </>
   )
 }

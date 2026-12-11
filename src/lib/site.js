@@ -160,6 +160,8 @@ export const FULLTIME = {
 export const PROGRAMS = [
   {
     slug: 'pendidikan-awal-kanak-kanak',
+    short: 'PAKK',
+    blurb: 'Untuk anda yang suka kanak-kanak dan mahu bekerja di taska, tadika atau pusat jagaan.',
     name: 'Pendidikan Awal Kanak-Kanak (PAKK)',
     fee: 'RM20,150',
     feeNote: 'Dibiayai PTPK',
@@ -171,6 +173,8 @@ export const PROGRAMS = [
   },
   {
     slug: 'pentadbiran-pendidikan-pra-sekolah',
+    short: 'Pra-Sekolah',
+    blurb: 'Untuk anda yang mahu menjadi guru tadika atau guru prasekolah.',
     name: 'Pentadbiran Pendidikan Pra-Sekolah',
     fee: 'RM20,150',
     feeNote: 'Dibiayai PTPK',
@@ -182,6 +186,8 @@ export const PROGRAMS = [
   },
   {
     slug: 'pembangunan-multimedia-kreatif',
+    short: 'Multimedia',
+    blurb: 'Untuk anda yang suka mereka grafik, menyunting video dan mencipta kandungan.',
     name: 'Pembangunan Multimedia Kreatif',
     fee: 'RM30,000',
     feeNote: 'Dibiayai PTPK · asrama percuma',
@@ -193,6 +199,8 @@ export const PROGRAMS = [
   },
   {
     slug: 'pengurusan-halal',
+    short: 'Halal',
+    blurb: 'Untuk anda yang berminat dengan pematuhan dan kawalan kualiti halal dalam industri.',
     name: 'Pengurusan Halal',
     fee: 'Akan diumumkan',
     feeNote: 'Yuran belum muktamad',
@@ -205,9 +213,9 @@ export const PROGRAMS = [
 ]
 
 export const NAV = [
-  { href: '/', label: 'Utama' },
-  { href: '/program/', label: 'Program Sepenuh Masa', sub: 'Lepasan SPM' },
-  { href: '/ppt/', label: 'Program PPT', sub: 'Golongan Kerja' },
-  { href: '/tentang/', label: 'Tentang Kami' },
+  { href: '/ppt/', label: 'Diploma PPT', sub: 'Guru tadika yang bekerja' },
+  { href: '/program/', label: 'Sepenuh Masa', sub: 'Lepasan sekolah, 16–30 tahun' },
+  { href: '/yuran/', label: 'Yuran & Bantuan' },
+  { href: '/tentang/', label: 'Tentang' },
   { href: '/hubungi/', label: 'Hubungi' },
 ]

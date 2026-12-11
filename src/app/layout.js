@@ -3,12 +3,17 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import WhatsAppFAB from '@/components/WhatsAppFAB'
 import JsonLd from '@/components/JsonLd'
+import MotionInit from '@/components/MotionInit'
+import { Newsreader, Hanken_Grotesk } from 'next/font/google'
+
+const display = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['opsz'], variable: '--font-display', display: 'swap', adjustFontFallback: false })
+const sans = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
 
 export const metadata = {
   metadataBase: new URL('https://tvetlipis.my'),
-  title: { default: 'TVET Lipis | PPT Diploma Pra-Sekolah (DKM Tahap 4)', template: '%s | TVET Lipis' },
+  title: { default: 'TVET Lipis | Diploma Kemahiran Malaysia di Kuala Lipis', template: '%s | TVET Lipis' },
   description:
-    'Guru tadika tanpa diploma? Dapatkan Diploma Kemahiran Malaysia (DKM) Tahap 4 Pengajaran Prasekolah melalui PPT di TVET Lipis. 5 hari bersemuka, tiada peperiksaan bertulis. RM3,800.',
+    'Diploma Kemahiran Malaysia (JPK) di Kuala Lipis. Guru tadika yang bekerja: PPT Diploma Pra-Sekolah, 5 hari bersemuka, RM3,800. Lepasan sekolah 16–30 tahun: diploma sepenuh masa 2 tahun, dibiayai PTPK.',
   keywords: ['PPT prasekolah', 'DKM Tahap 4 Pengajaran Prasekolah', 'diploma guru tadika', 'Pengiktirafan Pencapaian Terdahulu', 'TVET Lipis', 'Kuala Lipis', 'JPK', 'P851-002-4:2025'],
   openGraph: {
     type: 'website',
@@ -27,10 +32,9 @@ export const viewport = { themeColor: '#063E87' }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ms">
+    <html lang="ms" className={`${display.variable} ${sans.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
         <JsonLd />
@@ -38,6 +42,7 @@ export default function RootLayout({ children }) {
         <main>{children}</main>
         <Footer />
         <WhatsAppFAB />
+        <MotionInit />
       </body>
     </html>
   )

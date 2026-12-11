@@ -1,11 +1,12 @@
+import Link from 'next/link'
 import { CONTACT, FULLTIME, PROGRAMS } from '@/lib/site'
-import Icon, { WhatsAppGlyph } from '@/components/Icon'
-import { PageHero, SectionHead, KeyTable, CheckList, Deco } from '@/components/ui'
+import { WhatsAppGlyph } from '@/components/Icon'
+import { Arrow, CheckList, Fact, KeyTable, PageHero, Photo, SectionHead } from '@/components/ui'
+import CtaBand from '@/components/CtaBand'
 
 export const metadata = {
-  title: 'Program Diploma Sepenuh Masa (Lepasan SPM)',
-  description:
-    'Program DKM sepenuh masa 2 tahun di TVET Lipis untuk belia 16–30 tahun. Tidak perlu SPM, tiada temu duga. Dibiayai PTPK, elaun RM400 sebulan. PAKK, Pra-Sekolah, Multimedia Kreatif.',
+  title: 'Program Diploma Sepenuh Masa',
+  description: 'Diploma Kemahiran Malaysia sepenuh masa 2 tahun untuk lepasan sekolah 16–30 tahun. Tidak perlu SPM, dibiayai PTPK, elaun RM400 sebulan.',
   alternates: { canonical: 'https://tvetlipis.my/program/' },
 }
 
@@ -13,84 +14,94 @@ export default function ProgramPage() {
   return (
     <>
       <PageHero
-        crumb="Program Sepenuh Masa"
-        title={<>Program diploma <span className="text-brand-yellow">sepenuh masa</span></>}
-        lead="Untuk lepasan sekolah / belia umur 16–30 tahun, warganegara Malaysia. Tidak perlu SPM. Tiada temu duga. Dibiayai PTPK."
+        crumb="Sepenuh Masa"
+        eyebrow="Untuk lepasan sekolah, 16–30 tahun"
+        title="Diploma 2 tahun. Tidak perlu SPM."
+        lead="Empat program Diploma Kemahiran Malaysia sepenuh masa, 70% amali. Yuran kursus dibiayai pinjaman PTPK dan anda terima elaun RM400 sebulan."
       >
-        <a href={CONTACT.waFullTime} target="_blank" rel="noopener noreferrer" className="btn-cta px-7 py-3.5">
-          <WhatsAppGlyph /> WhatsApp {CONTACT.whatsappDisplay}
-        </a>
-        <a href={CONTACT.upTvet} target="_blank" rel="noopener noreferrer" className="btn-ghost px-7 py-3.5">Mohon melalui UP_TVET</a>
+        <a href={CONTACT.waFullTime} target="_blank" rel="noopener noreferrer" className="btn-wa"><WhatsAppGlyph className="h-4 w-4" /> Tanya tentang ambilan</a>
+        <a href={CONTACT.upTvet} target="_blank" rel="noopener noreferrer" className="btn-ghost">Mohon di UP_TVET</a>
       </PageHero>
 
-      {/* Programs */}
-      <section className="bg-sunny py-16 md:py-20">
+      <section className="container-x py-16 md:py-24">
+        <SectionHead eyebrow="Pilih program" title="Empat program. Satu langkah seterusnya." />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2">
+          {PROGRAMS.map((p, i) => (
+            <Link key={p.slug} href={`/program/${p.slug}/`} data-reveal style={{ '--d': `${(i % 2) * 0.08}s` }} className="group card lift flex flex-col overflow-hidden">
+              <Photo label={`Pelajar ${p.short}`} ratio="aspect-[16/10]" className="rounded-none" />
+              <div className="flex flex-1 flex-col p-6 md:p-7">
+                <div className="flex items-center justify-between gap-3">
+                  <span className={`rounded-full px-3 py-1 text-[12px] font-medium ${p.status === 'soon' ? 'bg-sand text-ink/60' : 'bg-brand-green/10 text-brand-greendark'}`}>
+                    {p.status === 'soon' ? 'Akan dibuka' : 'Ambilan dibuka'}
+                  </span>
+                  <span className="text-[13px] text-ink/50">{p.intake}</span>
+                </div>
+                <h3 className="mt-4 font-display text-[1.75rem] font-medium leading-tight tracking-tight">{p.name}</h3>
+                <p className="mt-2 flex-1 text-[15px] text-ink/65">{p.blurb}</p>
+                <span className="link-arrow mt-6">Lihat program <Arrow /></span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Perbandingan ringkas */}
+      <section className="bg-white py-20 md:py-24">
         <div className="container-x">
-          <SectionHead eyebrow="Pilih bidang anda" title="Program ditawarkan" />
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {PROGRAMS.map((p) => (
-              <article key={p.slug} id={p.slug} className="card scroll-mt-24 overflow-hidden">
-                <div className={`flex items-center gap-4 bg-gradient-to-br p-6 text-white ${p.color}`}>
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20"><Icon name={p.icon} className="h-8 w-8" /></span>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-white/80">Diploma Kemahiran Malaysia</p>
-                    <h3 className="text-xl font-bold leading-snug">{p.name}</h3>
-                  </div>
-                  {p.status === 'soon' && <span className="ml-auto rounded-full bg-white/25 px-3 py-1 text-xs font-semibold">Akan datang</span>}
-                </div>
-                <div className="grid gap-4 p-6 sm:grid-cols-2">
-                  <div>
-                    <p className="text-xs text-slate-500">Yuran</p>
-                    <p className="font-bold text-brand-navy">{p.fee}</p>
-                    <p className="text-xs text-slate-500">{p.feeNote}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-500">Pengambilan</p>
-                    <p className="font-semibold text-slate-800">{p.intake}</p>
-                  </div>
-                  <div className="sm:col-span-2">
-                    <p className="text-xs text-slate-500">Kerjaya</p>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {p.careers.map((c) => <span key={c} className="rounded-full bg-brand-sky px-3 py-1 text-xs font-medium text-brand-navy">{c}</span>)}
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
+          <SectionHead eyebrow="Bandingkan" title="Perbezaan utama, sebelah-menyebelah." />
+          <div data-reveal className="mt-10 overflow-x-auto">
+            <table className="w-full min-w-[720px] text-left text-[15px]">
+              <thead>
+                <tr className="border-b border-ink/20 text-[13px] text-ink/55">
+                  <th className="py-3 pr-6 font-medium">Program</th>
+                  <th className="py-3 pr-6 font-medium">Ambilan</th>
+                  <th className="py-3 pr-6 font-medium">Yuran kursus</th>
+                  <th className="py-3 font-medium">Kerjaya</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {PROGRAMS.map((p) => (
+                  <tr key={p.slug} className="align-top">
+                    <td className="py-4 pr-6"><Link href={`/program/${p.slug}/`} className="font-semibold hover:text-brand-navy">{p.name}</Link></td>
+                    <td className="py-4 pr-6 text-ink/70">{p.intake}</td>
+                    <td className="py-4 pr-6"><span className="font-medium">{p.fee}</span><br /><span className="text-[13px] text-ink/55">{p.feeNote}</span></td>
+                    <td className="py-4 text-ink/70">{p.careers.join(', ')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
-      {/* Ringkasan & kos */}
-      <section className="py-16 md:py-20">
-        <div className="container-x grid gap-10 lg:grid-cols-2">
-          <div>
-            <h2 className="mb-4 text-xl font-bold text-brand-navy">Ringkasan program</h2>
-            <KeyTable rows={FULLTIME.summary} />
+      <section className="container-x py-20 md:py-28">
+        <div data-reveal className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <Fact k="Tempoh" v="2 tahun" note="Termasuk 4 bulan latihan industri" />
+          <Fact k="Kaedah" v="70% amali" note="Sepenuh masa, bersemuka" />
+          <Fact k="Elaun PTPK" v="RM400" note="Sebulan" />
+          <Fact k="Syarat masuk" v="Tiada SPM" note="Tiada temu duga" />
+        </div>
+        <div className="mt-16 grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
+          <SectionHead eyebrow="Ringkasan" title="Apa yang anda perlu tahu." />
+          <div data-reveal><KeyTable rows={FULLTIME.summary} /></div>
+        </div>
+      </section>
+
+      <section className="border-t border-line bg-sand/60 py-20 md:py-28">
+        <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div data-reveal className="grid grid-cols-2 gap-3">
+            <Photo label="Bilik asrama" ratio="aspect-[3/4]" />
+            <Photo label="Dapur berkongsi" ratio="aspect-[3/4]" className="mt-10" />
           </div>
           <div>
-            <h2 className="mb-4 text-xl font-bold text-brand-navy">Kos sendiri</h2>
-            <KeyTable rows={FULLTIME.costs} />
-            <h2 className="mb-4 mt-10 text-xl font-bold text-brand-navy">Bantuan lain</h2>
-            <div className="card p-6"><CheckList items={FULLTIME.aid} /></div>
+            <SectionHead eyebrow="Asrama" title="Tinggal selamat, dalam bangunan yang sama." />
+            <CheckList items={FULLTIME.hostel} className="mt-8" />
+            <Link href="/yuran/" className="link-arrow mt-8">Yuran asrama dan bantuan <Arrow /></Link>
           </div>
         </div>
       </section>
 
-      {/* Asrama */}
-      <section className="bg-hero relative overflow-hidden py-16 md:py-20">
-        <Deco />
-        <div className="container-x relative grid items-center gap-10 lg:grid-cols-2">
-          <SectionHead light eyebrow="Asrama" title="Tinggal dalam bangunan yang sama dengan kolej" lead="RM150 sebulan + utiliti (wajib kecuali penduduk Lipis). Percuma untuk pelajar Multimedia." />
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {FULLTIME.hostel.map((h) => (
-              <li key={h} className="flex items-center gap-3 rounded-2xl bg-white/15 p-4 font-medium text-white backdrop-blur-sm">
-                <Icon name="shield" className="h-5 w-5 shrink-0 text-brand-yellow" />{h}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <CtaBand />
     </>
   )
 }

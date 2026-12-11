@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ABOUT, CONTACT } from '@/lib/site'
-import Icon from '@/components/Icon'
-import { PageHero, SectionHead } from '@/components/ui'
+import { Arrow, PageHero, Photo, SectionHead } from '@/components/ui'
+import CtaBand from '@/components/CtaBand'
 
 export const metadata = {
   title: 'Tentang Kami',
@@ -9,42 +9,47 @@ export const metadata = {
   alternates: { canonical: 'https://tvetlipis.my/tentang/' },
 }
 
-const ICONS = ['badge', 'diploma', 'users']
-
 export default function TentangPage() {
   return (
     <>
-      <PageHero crumb="Tentang Kami" title="Tentang TVET Lipis" lead={ABOUT.intro} />
-      <section className="bg-sunny py-16 md:py-20">
-        <div className="container-x">
-          <div className="grid gap-5 md:grid-cols-3">
-            {ABOUT.points.map((p, i) => (
-              <div key={p.title} className="card p-7">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-navy text-white"><Icon name={ICONS[i]} /></span>
-                <h2 className="mt-5 text-lg font-bold text-brand-navy">{p.title}</h2>
-                <p className="mt-2 text-sm text-slate-600">{p.text}</p>
-              </div>
-            ))}
-          </div>
+      <PageHero crumb="Tentang" eyebrow="Tentang TVET Lipis" title="Hab kemahiran untuk anak Lipis dan sekitarnya." lead={ABOUT.intro} />
+
+      <section className="container-x py-16 md:py-24">
+        <div data-reveal><Photo label="Pasukan TVET Lipis" ratio="aspect-[16/9] md:aspect-[21/9]" /></div>
+        <div className="mt-14 grid gap-10 md:grid-cols-3">
+          {ABOUT.points.map((p, i) => (
+            <div key={p.title} data-reveal style={{ '--d': `${i * 0.08}s` }} className="border-t border-ink/15 pt-5">
+              <h2 className="font-display text-2xl">{p.title}</h2>
+              <p className="mt-2 text-ink/65">{p.text}</p>
+            </div>
+          ))}
         </div>
       </section>
-      <section className="py-16 md:py-20">
-        <div className="container-x grid items-center gap-10 lg:grid-cols-2">
-          <SectionHead eyebrow="Lokasi" title="Di tengah bandar Kuala Lipis" lead={`${CONTACT.address}. ${CONTACT.addressNote}.`} />
+
+      <section className="bg-white py-20 md:py-28">
+        <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div>
+            <SectionHead eyebrow="Lokasi" title="Di tengah bandar Kuala Lipis." lead={`${CONTACT.address}. ${CONTACT.addressNote}.`} />
+            <a href={CONTACT.maps} target="_blank" rel="noopener noreferrer" className="link-arrow mt-6" data-reveal>Buka di Google Maps <Arrow /></a>
+          </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Link href="/ppt/" className="card group p-6 hover:-translate-y-1 transition-transform">
-              <p className="text-xs font-semibold uppercase tracking-wider text-brand-red">Produk utama</p>
-              <p className="mt-2 font-bold text-brand-navy">PPT Diploma Pra-Sekolah</p>
-              <p className="mt-1 text-sm text-slate-600">DKM Tahap 4 untuk guru tadika yang bekerja.</p>
+            <Link href="/ppt/" data-reveal className="group card lift p-6">
+              <p className="eyebrow">Guru yang bekerja</p>
+              <p className="mt-3 font-display text-2xl">Diploma PPT</p>
+              <p className="mt-1 text-sm text-ink/60">DKM Tahap 4 Pengajaran Prasekolah.</p>
+              <span className="link-arrow mt-5 text-sm">Lihat <Arrow /></span>
             </Link>
-            <Link href="/program/" className="card group p-6 hover:-translate-y-1 transition-transform">
-              <p className="text-xs font-semibold uppercase tracking-wider text-brand-red">Lepasan sekolah</p>
-              <p className="mt-2 font-bold text-brand-navy">Program Sepenuh Masa</p>
-              <p className="mt-1 text-sm text-slate-600">2 tahun, dibiayai PTPK.</p>
+            <Link href="/program/" data-reveal style={{ '--d': '.08s' }} className="group card lift p-6">
+              <p className="eyebrow">Lepasan sekolah</p>
+              <p className="mt-3 font-display text-2xl">Sepenuh Masa</p>
+              <p className="mt-1 text-sm text-ink/60">4 program, 2 tahun, dibiayai PTPK.</p>
+              <span className="link-arrow mt-5 text-sm">Lihat <Arrow /></span>
             </Link>
           </div>
         </div>
       </section>
+
+      <CtaBand />
     </>
   )
 }

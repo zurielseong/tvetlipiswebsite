@@ -3,6 +3,11 @@
   <url><loc>https://tvetlipis.my/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://tvetlipis.my/ppt/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://tvetlipis.my/program/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tvetlipis.my/program/pendidikan-awal-kanak-kanak/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tvetlipis.my/program/pentadbiran-pendidikan-pra-sekolah/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tvetlipis.my/program/pembangunan-multimedia-kreatif/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tvetlipis.my/program/pengurusan-halal/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tvetlipis.my/yuran/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tvetlipis.my/tentang/</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://tvetlipis.my/hubungi/</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
 </urlset>

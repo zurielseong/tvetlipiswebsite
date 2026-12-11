@@ -1,17 +1,19 @@
-import { CONTACT } from '@/lib/site'
+'use client'
+import { usePathname } from 'next/navigation'
+import { waFor } from '@/lib/wa'
 import { WhatsAppGlyph } from './Icon'
 
 export default function WhatsAppFAB() {
+  const pathname = usePathname() || '/'
   return (
     <a
-      href={CONTACT.waPPT}
+      href={waFor(pathname)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="WhatsApp TVET Lipis"
-      className="group fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-brand-green py-3 pl-3 pr-3 text-white shadow-xl shadow-brand-green/30 transition-all hover:bg-brand-greendark sm:pr-5"
+      aria-label="Tanya kami di WhatsApp"
+      className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand-green text-white shadow-[0_12px_30px_-10px_rgba(31,157,85,.7)] transition-transform duration-300 hover:scale-105 sm:hidden"
     >
-      <span className="flex h-8 w-8 items-center justify-center"><WhatsAppGlyph className="h-7 w-7" /></span>
-      <span className="hidden text-sm font-semibold sm:inline">Tanya kami</span>
+      <WhatsAppGlyph className="h-7 w-7" />
     </a>
   )
 }
