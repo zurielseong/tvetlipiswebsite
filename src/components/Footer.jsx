@@ -22,8 +22,8 @@ export default function Footer() {
         <div className="md:col-span-3">
           <h3 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white">Program</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
-            <li><Link href="/ppt/" className="hover:text-white">Diploma PPT Pra-Sekolah</Link></li>
             {PROGRAMS.map((p) => <li key={p.slug}><Link href={`/program/${p.slug}/`} className="hover:text-white">{p.name}</Link></li>)}
+            <li><Link href="/ppt/" className="hover:text-white">PPT: Pengajaran Prasekolah</Link></li>
           </ul>
         </div>
 
