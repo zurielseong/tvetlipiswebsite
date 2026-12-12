@@ -20,12 +20,12 @@ export function SectionHead({ eyebrow, title, lead, center = false, light = fals
 }
 
 /* Bingkai foto. Tanpa `src`, ia menunjukkan tempat foto sebenar akan diletakkan. */
-export function Photo({ src, alt = '', label, className = '', ratio = 'aspect-[4/5]', priority = false }) {
+export function Photo({ src, alt = '', label, className = '', ratio = 'aspect-[4/5]', priority = false, position = 'center' }) {
   return (
     <figure className={`photo relative overflow-hidden rounded-2xl ${ratio} ${className}`}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={alt} className="absolute inset-0 h-full w-full object-cover" loading={priority ? 'eager' : 'lazy'} />
+        <img src={src} alt={alt} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: position }} loading={priority ? 'eager' : 'lazy'} decoding="async" />
       ) : (
         <div className="photo-ph absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 text-center" role="img" aria-label={alt || label}>
           <svg className="h-7 w-7 text-ink/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">

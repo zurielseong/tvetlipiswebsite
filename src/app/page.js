@@ -109,7 +109,7 @@ export default function HomePage() {
       <section className="bg-white py-20 md:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-center">
           <div data-reveal className="grid grid-cols-6 gap-3">
-            <Photo label="Pasukan TVET Lipis" ratio="aspect-[4/3]" className="col-span-6" />
+            <Photo src="/images/pasukan-tvet-lipis.jpg" alt="Pasukan TVET Lipis di hadapan Dewan Jubli Perak Sultan Haji Ahmad Shah, Kuala Lipis" ratio="aspect-[4/3]" className="col-span-6" />
             <Photo label="Kelas amali" ratio="aspect-square" className="col-span-3" />
             <Photo label="Asrama dalam bangunan kolej" ratio="aspect-square" className="col-span-3" />
           </div>

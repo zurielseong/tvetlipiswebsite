@@ -15,7 +15,7 @@ export default function TentangPage() {
       <PageHero crumb="Tentang" eyebrow="Tentang TVET Lipis" title="Hab kemahiran untuk anak Lipis dan sekitarnya." lead={ABOUT.intro} />
 
       <section className="container-x py-16 md:py-24">
-        <div data-reveal><Photo label="Pasukan TVET Lipis" ratio="aspect-[16/9] md:aspect-[21/9]" /></div>
+        <div data-reveal><Photo src="/images/pasukan-tvet-lipis.jpg" alt="Pasukan TVET Lipis di hadapan Dewan Jubli Perak Sultan Haji Ahmad Shah, Kuala Lipis" ratio="aspect-[16/9]" position="center 85%" /></div>
         <div className="mt-14 grid gap-10 md:grid-cols-3">
           {ABOUT.points.map((p, i) => (
             <div key={p.title} data-reveal style={{ '--d': `${i * 0.08}s` }} className="border-t border-ink/15 pt-5">
