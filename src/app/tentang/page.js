@@ -12,7 +12,7 @@ export const metadata = {
 export default function TentangPage() {
   return (
     <>
-      <PageHero crumb="Tentang" eyebrow="Tentang TVET Lipis" title="Hab kemahiran untuk anak Lipis dan sekitarnya." lead={ABOUT.intro} />
+      <PageHero crumb="Tentang" eyebrow="Tentang TVET Lipis" title="Kami bantu anda dapatkan Diploma Kemahiran Malaysia." lead={ABOUT.intro} />
 
       <section className="container-x py-16 md:py-24">
         <div data-reveal><Photo src="/images/pasukan-tvet-lipis.jpg" alt="Pasukan TVET Lipis di hadapan Dewan Jubli Perak Sultan Haji Ahmad Shah, Kuala Lipis" ratio="aspect-[16/9]" position="center 85%" /></div>
@@ -29,7 +29,7 @@ export default function TentangPage() {
       <section className="bg-white py-20 md:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
-            <SectionHead eyebrow="Lokasi" title="Di tengah bandar Kuala Lipis." lead={`${CONTACT.address}. ${CONTACT.addressNote}.`} />
+            <SectionHead eyebrow="Lokasi" title="Mudah dicapai, dengan asrama untuk pelajar dari jauh." lead={`${CONTACT.address}. ${CONTACT.addressNote}.`} />
             <a href={CONTACT.maps} target="_blank" rel="noopener noreferrer" className="link-arrow mt-6" data-reveal>Buka di Google Maps <Arrow /></a>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">

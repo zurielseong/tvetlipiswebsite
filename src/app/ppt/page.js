@@ -1,6 +1,6 @@
 import { CONTACT, PPT } from '@/lib/site'
 import Icon, { WhatsAppGlyph } from '@/components/Icon'
-import { Arrow, CheckList, Faq, Fact, KeyTable, PageHero, Photo, SectionHead, SubNav } from '@/components/ui'
+import { Arrow, CheckList, CoursePanel, Faq, Fact, KeyTable, PageHero, SectionHead, SubNav } from '@/components/ui'
 import CtaBand from '@/components/CtaBand'
 
 export const metadata = {
@@ -13,27 +13,40 @@ export default function PptPage() {
   return (
     <>
       <PageHero
-        crumb="Diploma PPT"
-        eyebrow="Untuk guru tadika yang sedang bekerja"
-        title="Pengalaman mengajar anda, diiktiraf sebagai diploma."
+        crumb="PPT"
+        eyebrow="PPT · Kursus pendek untuk yang berpengalaman"
+        title="Pengalaman kerja anda, diiktiraf sebagai diploma."
         lead={PPT.whatIs}
-        aside={<Photo label="Guru tadika menerima sijil DKM" ratio="aspect-[4/3] lg:aspect-[4/5]" priority />}
+        aside={<CoursePanel tone="#FFC400" ink icon="diploma" label="PPT" big={<>DKM<br />Tahap 4</>} note="Pengajaran Prasekolah. Sijil dikeluarkan oleh JPK." />}
       >
         <a href={CONTACT.waPPT} target="_blank" rel="noopener noreferrer" className="btn-wa"><WhatsAppGlyph className="h-4 w-4" /> Semak kelayakan saya</a>
         <a href="#langkah" className="btn-ghost">Lihat 6 langkah</a>
       </PageHero>
 
       <SubNav
-        title="Diploma PPT"
+        title="PPT"
         items={[['gambaran', 'Gambaran'], ['kenapa', 'Kenapa sekarang'], ['langkah', 'Langkah'], ['unit', 'Unit kompetensi'], ['yuran', 'Yuran'], ['soalan', 'Soalan']]}
         cta={<a href={CONTACT.waPPT} target="_blank" rel="noopener noreferrer" className="btn-wa hidden px-4 py-1.5 text-[13px] md:inline-flex">Daftar</a>}
       />
 
-      {/* Fakta utama */}
+      {/* Kursus PPT yang ditawarkan + fakta utama */}
       <section id="gambaran" className="container-x scroll-mt-32 py-16 md:py-24">
+        <div data-reveal className="mb-14">
+          <p className="text-sm font-semibold text-ink/55">Kursus PPT yang kami tawarkan</p>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-white p-5 md:p-6">
+            <div className="flex items-center gap-4">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-yellow text-ink"><Icon name="diploma" className="h-6 w-6" /></span>
+              <div>
+                <p className="text-lg font-semibold tracking-tight">Pengajaran Prasekolah, DKM Tahap 4</p>
+                <p className="text-sm text-ink/60">Untuk guru tadika dan prasekolah yang sedang bekerja · {PPT.price}</p>
+              </div>
+            </div>
+            <span className="rounded-full bg-brand-green/10 px-3 py-1 text-[12px] font-medium text-brand-greendark">Batch dibuka bila cukup 4 calon</span>
+          </div>
+        </div>
         <div data-reveal className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <Fact k="Sijil" v="DKM Tahap 4" note="Dikeluarkan oleh JPK" />
-          <Fact k="Bersemuka di Kuala Lipis" v="5 hari" note="2 sesi: 2 hari + 3 hari" />
+          <Fact k="Bersemuka" v="5 hari" note="2 sesi: 2 hari + 3 hari" />
           <Fact k="Peperiksaan bertulis" v="Tiada" note="Penilaian amali, lisan dan laporan" />
           <Fact k="Yuran" v={PPT.price} note={`Harga asal ${PPT.priceWas}`} />
         </div>
@@ -80,7 +93,6 @@ export default function PptPage() {
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-start">
           <div className="lg:sticky lg:top-36">
             <SectionHead eyebrow="Kelebihan" title="Direka untuk guru yang tidak boleh cuti lama." />
-            <div data-reveal className="mt-8"><Photo label="Sesi bersemuka di Kuala Lipis" ratio="aspect-[4/3]" /></div>
           </div>
           <div className="grid gap-x-8 sm:grid-cols-2">
             {PPT.benefits.map((b, i) => (

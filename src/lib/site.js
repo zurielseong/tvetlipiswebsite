@@ -160,6 +160,7 @@ export const FULLTIME = {
 export const PROGRAMS = [
   {
     slug: 'pendidikan-awal-kanak-kanak',
+    tone: '#C8193F',
     short: 'PAKK',
     blurb: 'Untuk anda yang suka kanak-kanak dan mahu bekerja di taska, tadika atau pusat jagaan.',
     name: 'Pendidikan Awal Kanak-Kanak (PAKK)',
@@ -173,6 +174,7 @@ export const PROGRAMS = [
   },
   {
     slug: 'pentadbiran-pendidikan-pra-sekolah',
+    tone: '#063E87',
     short: 'Pra-Sekolah',
     blurb: 'Untuk anda yang mahu menjadi guru tadika atau guru prasekolah.',
     name: 'Pentadbiran Pendidikan Pra-Sekolah',
@@ -186,6 +188,7 @@ export const PROGRAMS = [
   },
   {
     slug: 'pembangunan-multimedia-kreatif',
+    tone: '#5B2BBF',
     short: 'Multimedia',
     blurb: 'Untuk anda yang suka mereka grafik, menyunting video dan mencipta kandungan.',
     name: 'Pembangunan Multimedia Kreatif',
@@ -199,6 +202,7 @@ export const PROGRAMS = [
   },
   {
     slug: 'pengurusan-halal',
+    tone: '#17804A',
     short: 'Halal',
     blurb: 'Untuk anda yang berminat dengan pematuhan dan kawalan kualiti halal dalam industri.',
     name: 'Pengurusan Halal',
@@ -213,9 +217,28 @@ export const PROGRAMS = [
 ]
 
 export const NAV = [
-  { href: '/ppt/', label: 'Diploma PPT', sub: 'Guru tadika yang bekerja' },
-  { href: '/program/', label: 'Sepenuh Masa', sub: 'Lepasan sekolah, 16–30 tahun' },
+  { href: '/program/', label: 'Sepenuh Masa', sub: 'Diploma 2 tahun, umur 16–30' },
+  { href: '/ppt/', label: 'PPT', sub: 'Kursus pendek untuk yang berpengalaman' },
   { href: '/yuran/', label: 'Yuran & Bantuan' },
   { href: '/tentang/', label: 'Tentang' },
   { href: '/hubungi/', label: 'Hubungi' },
+]
+
+// Perbandingan dua laluan (halaman utama). Hanya fakta daripada bahagian di atas.
+export const COMPARE = [
+  ['Untuk siapa', 'Lepasan sekolah dan belia umur 16–30 tahun, warganegara Malaysia', 'Yang sudah ada pengalaman kerja dalam bidang. Kini dibuka untuk guru tadika dan prasekolah.'],
+  ['Tempoh', '2 tahun: 1 tahun 8 bulan di kolej + 4 bulan latihan industri', 'Kursus pendek: 5 hari bersemuka (2 hari + 3 hari)'],
+  ['Cara belajar', 'Kelas bersemuka sepenuh masa, 70% amali dan 30% teori', 'Pengalaman kerja anda dinilai secara amali. Bimbingan melalui group WhatsApp.'],
+  ['Syarat masuk', 'Boleh membaca, menulis dan mengira. Tidak perlu SPM, tiada temu duga.', 'Sedang bekerja sebagai guru tadika atau prasekolah, umur 21 tahun ke atas, belum ada diploma'],
+  ['Penilaian', 'Penilaian amali dan peperiksaan akhir', 'Penilaian amali, ujian lisan dan pembentangan laporan. Tiada peperiksaan bertulis.'],
+  ['Yuran kursus', 'RM20,150 hingga RM30,000, dibiayai pinjaman PTPK', 'RM3,800 (asal RM4,500)'],
+  ['Bantuan', 'Elaun RM400 sebulan. Biasiswa untuk B40 Pahang dan pelajar Sabah/Sarawak.', 'Tidak ditanggung PTPK'],
+  ['Sijil', 'Diploma Kemahiran Malaysia (DKM), dikeluarkan oleh JPK', 'DKM Tahap 4, dikeluarkan oleh JPK'],
+]
+
+export const DIPLOMA_INTRO = [
+  { icon: 'diploma', title: 'Sijil daripada JPK', text: 'Diploma Kemahiran Malaysia (DKM) dikeluarkan oleh Jabatan Pembangunan Kemahiran (JPK), Kementerian Sumber Manusia.' },
+  { icon: 'school', title: 'Institusi berkanun', text: 'Program kami dikendalikan bagi Kolej Islam Antarabangsa (Kolej UIA) dan Akademi USIM, kedua-duanya badan berkanun (separa kerajaan).' },
+  { icon: 'wallet', title: 'Dibiayai PTPK', text: 'Pelajar sepenuh masa boleh guna pinjaman PTPK tanpa faedah untuk yuran kursus, dan terima elaun RM400 sebulan.' },
+  { icon: 'badge', title: 'Pusat bertauliah JPK', text: 'Pusat Penilaian Amali (PPA-PPT) kami bertauliah JPK. Calon PPT dinilai oleh pegawai penilai yang dilantik JPK.' },
 ]

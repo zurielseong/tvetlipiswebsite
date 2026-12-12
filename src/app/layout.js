@@ -11,9 +11,9 @@ const sans = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-sans', displ
 
 export const metadata = {
   metadataBase: new URL('https://tvetlipis.my'),
-  title: { default: 'TVET Lipis | Diploma Kemahiran Malaysia di Kuala Lipis', template: '%s | TVET Lipis' },
+  title: { default: 'TVET Lipis | Diploma Kemahiran Malaysia: Sepenuh Masa & PPT', template: '%s | TVET Lipis' },
   description:
-    'Diploma Kemahiran Malaysia (JPK) di Kuala Lipis. Guru tadika yang bekerja: PPT Diploma Pra-Sekolah, 5 hari bersemuka, RM3,800. Lepasan sekolah 16–30 tahun: diploma sepenuh masa 2 tahun, dibiayai PTPK.',
+    'Diploma Kemahiran Malaysia (DKM), sijil JPK. Sepenuh masa: diploma 2 tahun untuk umur 16–30, dibiayai PTPK, elaun RM400 sebulan. PPT: kursus pendek untuk guru tadika yang berpengalaman, 5 hari bersemuka, RM3,800.',
   keywords: ['PPT prasekolah', 'DKM Tahap 4 Pengajaran Prasekolah', 'diploma guru tadika', 'Pengiktirafan Pencapaian Terdahulu', 'TVET Lipis', 'Kuala Lipis', 'JPK', 'P851-002-4:2025'],
   openGraph: {
     type: 'website',

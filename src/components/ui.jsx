@@ -126,3 +126,20 @@ export function Fact({ k, v, note }) {
     </div>
   )
 }
+
+/* Panel warna untuk program, digunakan sementara tiada foto sebenar. */
+export function CoursePanel({ tone = '#063E87', icon = 'diploma', label, big, note, ratio = 'aspect-[4/3] lg:aspect-[4/5]', ink = false, className = '' }) {
+  return (
+    <div className={`relative flex flex-col justify-between overflow-hidden rounded-2xl p-7 md:p-9 ${ratio} ${ink ? 'text-ink' : 'text-white'} ${className}`} style={{ backgroundColor: tone }}>
+      <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border-[28px] border-current opacity-[.08]" />
+      <div className="flex items-start justify-between gap-4">
+        <span className="text-[13px] font-semibold uppercase tracking-[0.14em] opacity-75">{label}</span>
+        <Icon name={icon} className="h-9 w-9 opacity-85" />
+      </div>
+      <div>
+        <p className="font-display text-[clamp(2.6rem,5vw,4rem)] font-medium leading-[.95] tracking-tight">{big}</p>
+        {note && <p className="mt-3 max-w-xs text-[15px] opacity-80">{note}</p>}
+      </div>
+    </div>
+  )
+}

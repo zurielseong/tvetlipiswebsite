@@ -17,29 +17,14 @@ export default function YuranPage() {
         crumb="Yuran & Bantuan"
         eyebrow="Yuran & bantuan"
         title="Berapa kos sebenar, tanpa huruf kecil."
-        lead="Yuran berbeza ikut laluan. Guru yang bekerja membayar yuran PPT. Lepasan sekolah dibiayai PTPK dan hanya membayar kos pendaftaran, pentadbiran dan asrama."
+        lead="Yuran berbeza ikut laluan. Pelajar sepenuh masa dibiayai PTPK dan hanya membayar kos pendaftaran, pentadbiran dan asrama. Calon PPT membayar satu yuran kursus."
       />
 
       <section className="container-x py-16 md:py-24">
         <div className="grid gap-5 lg:grid-cols-2">
           <div data-reveal className="card flex flex-col p-8 md:p-10">
-            <p className="eyebrow">Guru yang bekerja</p>
-            <h2 className="mt-3 font-display text-3xl">Diploma PPT Pra-Sekolah</h2>
-            <p className="mt-6 flex items-baseline gap-3">
-              <span className="font-display text-6xl font-medium tracking-tight">{PPT.price}</span>
-              <span className="text-lg text-ink/45 line-through">{PPT.priceWas}</span>
-            </p>
-            <p className="mt-2 text-ink/65">Satu yuran program. PTPK tidak menanggung PPT.</p>
-            <div className="mt-8 flex-1"><KeyTable rows={[['Bersemuka', '5 hari di Kuala Lipis (2 hari + 3 hari)'], ['Bimbingan', 'Group WhatsApp sepanjang program'], ['Sijil', 'DKM Tahap 4, dikeluarkan oleh JPK']]} /></div>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={CONTACT.waPPT} target="_blank" rel="noopener noreferrer" className="btn-wa"><WhatsAppGlyph className="h-4 w-4" /> Tanya cara bayaran</a>
-              <Link href="/ppt/" className="btn-ghost">Tentang PPT</Link>
-            </div>
-          </div>
-
-          <div data-reveal style={{ '--d': '.08s' }} className="card flex flex-col p-8 md:p-10">
-            <p className="eyebrow">Lepasan sekolah</p>
-            <h2 className="mt-3 font-display text-3xl">Diploma Sepenuh Masa</h2>
+            <p className="eyebrow">Lepasan sekolah, 16–30 tahun</p>
+            <h2 className="mt-3 font-display text-3xl">Sepenuh Masa</h2>
             <p className="mt-6 font-display text-6xl font-medium tracking-tight">PTPK</p>
             <p className="mt-2 text-ink/65">Yuran kursus dibiayai pinjaman PTPK tanpa faedah, bayar balik 6 bulan selepas tamat. Elaun RM400 sebulan.</p>
             <div className="mt-8 flex-1">
@@ -51,6 +36,21 @@ export default function YuranPage() {
               <Link href="/program/" className="btn-ghost">Lihat program</Link>
             </div>
           </div>
+          <div data-reveal style={{ '--d': '.08s' }} className="card flex flex-col p-8 md:p-10">
+            <p className="eyebrow">Kursus pendek untuk yang berpengalaman</p>
+            <h2 className="mt-3 font-display text-3xl">PPT · Pengajaran Prasekolah</h2>
+            <p className="mt-6 flex items-baseline gap-3">
+              <span className="font-display text-6xl font-medium tracking-tight">{PPT.price}</span>
+              <span className="text-lg text-ink/45 line-through">{PPT.priceWas}</span>
+            </p>
+            <p className="mt-2 text-ink/65">Satu yuran program. PTPK tidak menanggung PPT.</p>
+            <div className="mt-8 flex-1"><KeyTable rows={[['Bersemuka', '5 hari (2 hari + 3 hari)'], ['Bimbingan', 'Group WhatsApp sepanjang program'], ['Sijil', 'DKM Tahap 4, dikeluarkan oleh JPK']]} /></div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={CONTACT.waPPT} target="_blank" rel="noopener noreferrer" className="btn-wa"><WhatsAppGlyph className="h-4 w-4" /> Tanya cara bayaran</a>
+              <Link href="/ppt/" className="btn-ghost">Tentang PPT</Link>
+            </div>
+          </div>
+
         </div>
       </section>
 

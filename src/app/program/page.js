@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { CONTACT, FULLTIME, PROGRAMS } from '@/lib/site'
-import { WhatsAppGlyph } from '@/components/Icon'
-import { Arrow, CheckList, Fact, KeyTable, PageHero, Photo, SectionHead } from '@/components/ui'
+import Icon, { WhatsAppGlyph } from '@/components/Icon'
+import { Arrow, CheckList, CoursePanel, Fact, KeyTable, PageHero, SectionHead } from '@/components/ui'
 import CtaBand from '@/components/CtaBand'
 
 export const metadata = {
@@ -28,7 +28,10 @@ export default function ProgramPage() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
           {PROGRAMS.map((p, i) => (
             <Link key={p.slug} href={`/program/${p.slug}/`} data-reveal style={{ '--d': `${(i % 2) * 0.08}s` }} className="group card lift flex flex-col overflow-hidden">
-              <Photo label={`Pelajar ${p.short}`} ratio="aspect-[16/10]" className="rounded-none" />
+              <div className="flex h-36 items-end justify-between p-6 text-white" style={{ backgroundColor: p.tone }}>
+                <span className="font-display text-3xl font-medium leading-none">{p.short}</span>
+                <Icon name={p.icon} className="h-8 w-8 opacity-80" />
+              </div>
               <div className="flex flex-1 flex-col p-6 md:p-7">
                 <div className="flex items-center justify-between gap-3">
                   <span className={`rounded-full px-3 py-1 text-[12px] font-medium ${p.status === 'soon' ? 'bg-sand text-ink/60' : 'bg-brand-green/10 text-brand-greendark'}`}>
@@ -87,14 +90,14 @@ export default function ProgramPage() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-sand/60 py-20 md:py-28">
+      <section id="asrama" className="scroll-mt-20 border-t border-line bg-sand/60 py-20 md:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-center">
           <div data-reveal className="grid grid-cols-2 gap-3">
-            <Photo label="Bilik asrama" ratio="aspect-[3/4]" />
-            <Photo label="Dapur berkongsi" ratio="aspect-[3/4]" className="mt-10" />
+            <CoursePanel tone="#06203F" icon="home" label="Asrama" big="RM150" note="Sebulan, campur utiliti" ratio="aspect-[3/4]" />
+            <CoursePanel tone="#FFC400" ink icon="media" label="Multimedia" big="Percuma" note="Asrama percuma untuk pelajar Multimedia" ratio="aspect-[3/4]" className="mt-10" />
           </div>
           <div>
-            <SectionHead eyebrow="Asrama" title="Tinggal selamat, dalam bangunan yang sama." />
+            <SectionHead eyebrow="Asrama" title="Datang dari jauh? Tinggal di asrama, dalam bangunan yang sama." />
             <CheckList items={FULLTIME.hostel} className="mt-8" />
             <Link href="/yuran/" className="link-arrow mt-8">Yuran asrama dan bantuan <Arrow /></Link>
           </div>

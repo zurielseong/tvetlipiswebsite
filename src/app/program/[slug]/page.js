@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { CONTACT, FULLTIME, PROGRAMS, waLink } from '@/lib/site'
 import { WhatsAppGlyph } from '@/components/Icon'
-import { Arrow, CheckList, Fact, KeyTable, PageHero, Photo, SectionHead, SubNav } from '@/components/ui'
+import { Arrow, CheckList, CoursePanel, Fact, KeyTable, PageHero, SectionHead, SubNav } from '@/components/ui'
 import CtaBand from '@/components/CtaBand'
 
 export const dynamicParams = false
@@ -15,7 +15,7 @@ export function generateMetadata({ params }) {
   if (!p) return {}
   return {
     title: `Diploma ${p.name}`,
-    description: `${p.name}: Diploma Kemahiran Malaysia sepenuh masa 2 tahun di Kuala Lipis. ${p.blurb} Ambilan: ${p.intake}.`,
+    description: `${p.name}: Diploma Kemahiran Malaysia sepenuh masa 2 tahun, dibiayai PTPK. ${p.blurb} Ambilan: ${p.intake}.`,
     alternates: { canonical: `https://tvetlipis.my/program/${p.slug}/` },
   }
 }
@@ -37,7 +37,7 @@ export default function CoursePage({ params }) {
         eyebrow={soon ? `Akan dibuka · ${p.intake}` : `Ambilan dibuka · ${p.intake}`}
         title={p.name}
         lead={`${p.blurb} Diploma Kemahiran Malaysia sepenuh masa, 2 tahun, 70% amali.`}
-        aside={<Photo label={`Pelajar ${p.short} di kelas amali`} ratio="aspect-[4/3] lg:aspect-[4/5]" priority />}
+        aside={<CoursePanel tone={p.tone} icon={p.icon} label={p.short} big="DKM" note="Diploma Kemahiran Malaysia, dikeluarkan oleh JPK" />}
       >
         <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-wa"><WhatsAppGlyph className="h-4 w-4" /> {soon ? 'Daftar minat' : 'Tanya tentang ambilan'}</a>
         {!soon && <a href={CONTACT.upTvet} target="_blank" rel="noopener noreferrer" className="btn-ghost">Mohon di UP_TVET</a>}
@@ -59,10 +59,10 @@ export default function CoursePage({ params }) {
       </section>
 
       <section id="kerjaya" className="scroll-mt-32 bg-white py-20 md:py-28">
-        <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-center">
+        <div className="container-x grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
+          <SectionHead eyebrow="Selepas tamat" title="Ke mana diploma ini boleh bawa anda." />
           <div>
-            <SectionHead eyebrow="Selepas tamat" title="Ke mana diploma ini boleh bawa anda." />
-            <ul className="mt-8 divide-y divide-line border-y border-line">
+            <ul className="divide-y divide-line border-y border-line">
               {p.careers.map((c, i) => (
                 <li key={c} data-reveal style={{ '--d': `${i * 0.05}s` }} className="flex items-center justify-between py-4 text-lg">
                   {c} <span className="text-[13px] text-ink/40">{String(i + 1).padStart(2, '0')}</span>
@@ -70,7 +70,6 @@ export default function CoursePage({ params }) {
               ))}
             </ul>
           </div>
-          <div data-reveal><Photo label={`Graduan ${p.short} di tempat kerja`} ratio="aspect-[4/3]" /></div>
         </div>
       </section>
 
